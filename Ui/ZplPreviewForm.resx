@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAEAICAAAAEAIACoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAABEXAAARFwAAAAAAAAAA
+        AAD//////////////////////////////////////////////////////f7+/+f0/P+63/r/kcz4/2+9
+        9/9Zs/b/UbD2/1Cv9v9Usfb/YLf2/3vD9/+d0vj/y+f6//H4/f/+////////////////////////////
+        ////////////////////////////////////////////////////////6/X9/77h+v+AxPf/T631/zKh
+        9f8onPX/Jpv1/yab9f8nnPX/KJz1/yec9f8mm/X/Jpz1/yqd9f85pPX/XbP1/5fP+P/R6fv/9vv+////
+        ////////////////////////////////////////////////////////9fr9/6fV+P9SrvX/L531/yWZ
+        9f8qm/X/P6X1/1qx9f91v/b/jcr3/5nP+P+d0fj/mc/4/47K+P97wff/ZLb2/0ip9f8xnvX/KJr1/zWg
+        9f9tufb/y+b6//3+/v///////////////////////////////////////////97v/P93vfb/Lpz1/yeZ
+        9f8+o/X/c732/6zX+f/a7fv/8/n+//3+/v////////////////////////////7+/v/4+/7/5vP8/8bk
+        +v+Xzfj/WrD2/zCc9f88ovX/nM/4//H4/f/////////////////////////////////F4/r/Tqn0/yeW
+        9P9CpPT/icX2/9Xq+//7/f7/////////////////////////////////////////////////////////
+        ///////////////////w+P3/wuH6/2+59v8znPT/bLf2/+Xy/P/////////////////9/v7/tdr5/0Oi
+        9P83nPP/icT3/9ns+//9/v7/////////////////////////////////////////////////////////
+        ////////////////////////////////////////9fr9/77f+v9vt/X/ZrP0/9bq+////////////7fa
+        +P84mvP/TqX0/8Lg+f/8/f7/////////////////////////////////////////////////////////
+        //////////////////////////////////////////////////////////////X6/f+Oxvb/Xq3z////
+        ///c7Pz/RZ/z/0yi8//R5/r/////////////////////////////////////////////////////////
+        //////////////////////////////////////////////z+/v/6/f7//f7///////////////////r8
+        /v+j0Pf/+Pv+/4G89f9Po/P/z+b6///////m8fz/rtP5/7TW+f/y+P7/////////////////9Pn9/7fY
+        +P+t0/j/4/D8////////////////////////////8/n9/8bg+v+Vxvb/e7j1/3y59f+DvPX/ocz3/+Pw
+        /P////////////r9/v+42Pn/R5vy/83k+v///////////7za+v8vjvL/PZfy/9vs+///////////////
+        ///k8Pz/Rpvy/y2N8v+31/n//////////////////////97t+/9tsPP/OZTy/3Kz9P+62vn/0+f7/8Tf
+        +f+Qw/X/qdD1/////////////////2Sq8/99t/X//f7+////////////vNr6/y+L8v89lPL/2+v7////
+        /////////////+Tw/P9GmPP/LYry/7bW+f/////////////////r9P3/Yafz/yeH8v+BufX/9vr9////
+        //////////////3+///2+v3/////////////////Spnx/9Ll+v////////////////+82fr/L4ny/z6S
+        8v/b6/v/////////////////5O/8/0aW8v8tiPH/t9b5/////////////////7rY+P8vivH/N47y/8rh
+        +v////////////////////////////////////////////////95sfP//P3+/////////////////7zY
+        +f8vh/H/PpDx/9vq+//////////////////j7/z/RZTy/y2G8f+51vn////////////+/v7/gbb0/yeD
+        8P9UnfL/7vX9/////////////////////////////////////////////////7DQ9///////////////
+        ////////vNf5/y+F8f8+jfH/2+r7/////////////////+Pv/P9FkvL/LYTx/7jV+P////////////n7
+        /v9opvP/JoDx/2Kj8v/3+v7/////////////////////////////////////////////////z+L6////
+        //////////////////+81/n/L4Pw/z+M8P/b6fv/////////////////5O/8/0aQ8f8tgvD/t9T4////
+        /////////f7+/3at8/8mfvD/Wpzy//L3/f//////////////////////////////////////////////
+        ///d6vz//////////////////////7vW+f8vge//Porv/9vp+//////////////////k7vz/Ro7w/y2A
+        7/+41Pj/////////////////pcj2/yt+7/9Bi/D/2uj7////////////////////////////////////
+        /////////////9zp+///////////////////////u9X4/y987/8+hu//2+j7/////////////////+Tu
+        /P9Gi/D/LXzv/7nT+P/////////////////h7Pv/TI/w/yl57/+Zv/X///////////////////////r8
+        /v/w9fz/////////////////zN75//////////////////////+70/j/LXnv/zyC7//b6Pv/+vz+/8LY
+        +P+30Pj/o8T2/zuB7/8reO//hrHz/7nS+P+40ff/6vL8//////+81Pf/QYbv/z2C7/+ox/X/7PL8//f6
+        /f/r8vz/mb31/3qp8f/4+v7///////////+pxvb//////////////////////8nb+f9VkO//YZfw/+Pt
+        +//y9/3/caLx/1OO8P9Uj/D/U4/w/1OO8P9Uj/D/VJDw/1mT7//P4Pn///////7+/v/N3vn/ap7x/0CD
+        7v9VkO//Zprw/1aQ7/9Qje//lbr0//f6/f///////////2+f8f/4+/3/////////////////+vz+/+/0
+        /f/w9f3//f3///7+///x9v3/7/T9/+/0/f/v9P3/7/T9/+/0/f/v9P3/7/T9//v8/v//////////////
+        ///1+P3/1eT6/7zT+P+0zvf/wtf4/+bu+//+/v7/////////////////SYTt/8bY+P//////////////
+        ////////////////////////////////////////////////////////////////////////////////
+        //////////////////////////////////////////////////////////////////9ynfH/cZ3w//r8
+        /v//////////////////////////////////////////////////////////////////////////////
+        /////////////////////////////////////////////////////////////////////////////8bX
+        +P9Hfe3/vdD3////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////
+        /////////P3+/5Gx8v9Eeez/vM/2////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////5u37/1SD7f8+c+z/vtD2////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////zNn4/0Z37P9Ac+z/rML0//f6/f//////////////
+        ////////////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////ytj4/1N+7f8wZOr/eZrw/83Z
+        +P/6+/7/////////////////////////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////2uP6/2eM
+        7f8qXun/Omnq/3WW7v/B0Pb/8/b8////////////////////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////////////
+        ////////7/P8/5ew8v88aer/J1np/zRk6v9eg+3/kqvx/8XS9//k6vr/9Pb8//39/v/+////////////
+        ///+/v7/+fv+//Dz/P/5+/3/////////////////////////////////////////////////////////
+        /////////////////////////P3+/8vW9/92lO//PWjq/yta6f8oV+j/M2Dp/0Zv6v9dgez/c5Lu/32Z
+        7/+GoPD/hZ/w/3qX7/9oie7/W3/s/9Lc+f//////////////////////////////////////////////
+        //////////////////////////////////////////////n7/v/Y4Pn/rL70/3ST7v9Jcev/NGDq/yxZ
+        6v8oVur/KFbq/yhW6v8oVur/KVfq/y1a6f9Aaev/0dv5////////////////////////////////////
+        ////////////////////////////////////////////////////////////////////////+vv+/+Lo
+        +v/Cz/f/orbz/4eg8P98mPD/eJTv/3+a8P+OpvH/rL7z/83Y+P/2+P3/////////////////////////
+        ////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+</value>
+  </data>
+</root>

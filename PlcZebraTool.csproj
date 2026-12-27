@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-1111-4A3B-9C8D-0A1B2C3D4E5F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PlcZebraTool</RootNamespace>
+    <AssemblyName>PlcZebraTool</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>ITC.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="S7.Net">
+      <HintPath>packages\S7netplus.0.17.0\lib\net452\S7.Net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\Lang.cs" />
+    <Compile Include="Core\BarcodeEngine.cs" />
+    <Compile Include="Core\CsvExporter.cs" />
+    <Compile Include="Core\LabelValues.cs" />
+    <Compile Include="Core\PlcService.cs" />
+    <Compile Include="Core\PlcWorker.cs" />
+    <Compile Include="Core\PlcWorker.CollectStation1.cs">
+      <DependentUpon>PlcWorker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\PlcWorker.CollectStation2.cs">
+      <DependentUpon>PlcWorker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\SimulationSource.cs" />
+    <Compile Include="Core\ZebraPrinter.cs" />
+    <Compile Include="Core\ZplRender.cs" />
+    <Compile Include="Model\AppConfig.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Ui\FieldMapExampleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ui\FieldMapExampleForm.Designer.cs">
+      <DependentUpon>FieldMapExampleForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ui\LabelTemplateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ui\LabelTemplateForm.Designer.cs">
+      <DependentUpon>LabelTemplateForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ui\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ui\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ui\ZplPreviewForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ui\ZplPreviewForm.Designer.cs">
+      <DependentUpon>ZplPreviewForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ui\SettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ui\SettingsForm.Designer.cs">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ui\Theme.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Ui\FieldMapExampleForm.resx">
+      <DependentUpon>FieldMapExampleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ui\LabelTemplateForm.resx">
+      <DependentUpon>LabelTemplateForm.cs</DependentUpon>
+      <LogicalName>PlcZebraTool.LabelTemplateForm.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ui\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <LogicalName>PlcZebraTool.MainForm.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ui\ZplPreviewForm.resx">
+      <DependentUpon>ZplPreviewForm.cs</DependentUpon>
+      <LogicalName>PlcZebraTool.ZplPreviewForm.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ui\SettingsForm.resx">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+      <LogicalName>PlcZebraTool.SettingsForm.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <!-- 示例配置：只做参考，不复制到 bin，避免每次编译把现场调好的 config.xml 覆盖掉 -->
+    <None Include="config.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ITC.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

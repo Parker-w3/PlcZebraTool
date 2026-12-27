@@ -1,0 +1,1893 @@
+<?xml version="1.0"?>
+<AppConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Plc>
+    <Ip>192.168.1.88</Ip>
+    <Rack>0</Rack>
+    <Slot>1</Slot>
+    <CpuType>S71200</CpuType>
+    <PollIntervalMs>100</PollIntervalMs>
+    <ReconnectIntervalMs>3000</ReconnectIntervalMs>
+    <ConnectTimeoutMs>1500</ConnectTimeoutMs>
+    <AutoConnect>true</AutoConnect>
+  </Plc>
+  <Printer>
+    <Mode>Network</Mode>
+    <PrinterName />
+    <Ip>192.168.1.112</Ip>
+    <Port>9100</Port>
+    <TimeoutMs>3000</TimeoutMs>
+    <Dpi>600</Dpi>
+  </Printer>
+  <CurrentStation>2</CurrentStation>
+  <Stations>
+    <StationConfig>
+      <No>1</No>
+      <Name>Solenoid</Name>
+      <Collect>true</Collect>
+      <Barcode>false</Barcode>
+      <BarcodeConfig>
+        <Enabled>false</Enabled>
+        <Handshake>
+          <Heartbeat>
+            <Name>i_heart</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>0</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </Heartbeat>
+          <StartSignal>
+            <Name>homestart_singal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>2</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartSignal>
+          <StartResult>
+            <Name>homestart_result</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>4</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartResult>
+          <CollectSignal>
+            <Name>Readsignal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>6</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectSignal>
+          <CollectDone>
+            <Name>Readfinish_Done</Name>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>8</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectDone>
+          <ErrorFlag>
+            <Name>ReadError_add</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>10</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </ErrorFlag>
+          <HeartbeatIntervalMs>1000</HeartbeatIntervalMs>
+          <ErrorValueOnFail>true</ErrorValueOnFail>
+          <ErrorValueOnOk>false</ErrorValueOnOk>
+          <ExtraPoints />
+        </Handshake>
+        <Separator />
+        <Segments>
+          <DataField>
+            <Name>Prefix</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>10</ByteOffset>
+            <DataType>String</DataType>
+            <Length>8</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>Date</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>20</ByteOffset>
+            <DataType>String</DataType>
+            <Length>12</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>SerialNo</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>100</DbNumber>
+            <ByteOffset>34</ByteOffset>
+            <DataType>String</DataType>
+            <Length>10</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+        </Segments>
+        <Csv>
+          <CsvDirectory>D:\Data\电磁阀\PlcZebraTool\bin\Debug\Data</CsvDirectory>
+          <FileNamePattern>BarcodeData_{yyyy}{MM}{dd}.xlsx</FileNamePattern>
+          <Append>true</Append>
+          <IncludeHeader>true</IncludeHeader>
+        </Csv>
+        <ZplTemplate>^XA
+^CI28
+^PW812
+^LL609
+^FO40,30^A0N,40,40^FDPRODUCT LABEL^FS
+^FO40,90^A0N,24,24^FDTIME {datetime}^FS
+^FO40,140^BY3^BCN,140,Y,N,N^FD{barcode}^FS
+^FO40,310^A0N,28,28^FDSN: {barcode}^FS
+^XZ
+</ZplTemplate>
+        <Copies>1</Copies>
+        <Templates>
+          <LabelTemplate>
+            <Name>Default</Name>
+            <Mode>Inline</Mode>
+            <StoredName />
+            <Zpl>^XA
+^CI28
+^PW812
+^LL609
+^FO40,30^A0N,40,40^FDPRODUCT LABEL^FS
+^FO40,90^A0N,24,24^FDTIME {datetime}^FS
+^FO40,140^BY3^BCN,140,Y,N,N^FD{barcode}^FS
+^FO40,310^A0N,28,28^FDSN: {barcode}^FS
+^XZ
+</Zpl>
+            <Fields />
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI01</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI01.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI01.ZPL^CI00^FO160,40^A0B,15,15^FH\^FN1^FS^FO50,140^A0N,15,15^FH\^FN2^FS^FO50,40^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI02</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI02.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI02.ZPL^CI00^FO160,10^A0B,15,15^FH\^FN1^FS^FO50,110^A0N,15,15^FH\^FN2^FS^FO50,10^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI03</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI03.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI03.ZPL^CI00^CI00^FO151,32^A0B,14,14^FH\^FN1^FS^FO50,130^A0N,15,15^FH\^FN2^FS^FO50,30^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI04</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI04.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI04.ZPL^CI00^FO40,30^BXN,8,200^FH\^FDOTC25681AA^FS^XZ</Zpl>
+            <Fields />
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI05</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI05.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI05.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85619340^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI06</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI06.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI06.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85107640^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI07</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI07.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI07.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85107637^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI08</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI08.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI08.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85107638^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI09</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI09.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI09.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD87868532^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI10</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI10.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI10.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD87868531^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI11</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI11.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI11.ZPL^CI00^FO160,10^A0B,15,15^FH\^FN1^FS^FO50,110^A0N,15,15^FH\^FN2^FS^FO50,10^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI12</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI12.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI12.ZPL^CI00^FO148,20^A0B,15,15^FH\^FN1^FS^FO40,120^A0N,15,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI13</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI13.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI13.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI14</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI14.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI14.ZPL^CI00^FO160,40^A0B,15,15^FH\^FN1^FS^FO50,140^A0N,15,15^FH\^FN2^FS^FO50,40^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI15</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI15.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI15.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85007311^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI16</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI16.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI16.ZPL^CI00^CI00^FO160,15^A0B,15,15^FH\^FN1^FS^FO45,110^A0N,15,15^FH\^FN2^FS^FO50,10^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI17</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI17.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI17.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,4,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI18</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI18.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI18.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,20,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text>1111111</Text>
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI19</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI19.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI19.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,4,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI20</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI20.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI20.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,4,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI21</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI21.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI21.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI22</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI22.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI22.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI23</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI23.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI23.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI24</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI24.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI24.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI25</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI25.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI25.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI26</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI26.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI26.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI55</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI55.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI55.ZPL^CI00^FO10,40^GFA,1809,1809,27,,:::::gO03FFC00IF007FFC01IF,I03F807FJ07ES01IFE07IF81IFE07IF8,I03FC07FJ0FES03JFCKF7JFDKF,I03FC0FFJ0FES0gHF8,I03FC0FEJ0FER01FC007FE001FF8007FE001FC,I03FC0FCJ0FER03FI01FCI07FI01FCI07E,I03FC1FCJ0FER07CI01FCI07FI01FCI03F,I03FC1FCJ0FE01EI07CJ0F8I03FEI0FF8003FEI01F,I03FC1F8IFCFC1FFC03FF8I0FJ07DE001F78007FEJ0F8,I03FC3F8IFCFC3FFE0IFC001EJ078F001E7C0079FJ07C,I03FC3FBIFCFC7IF0IFE001EJ078F801E3E0078FJ03C,I03FC3F3IFCFCFE3F1FCFF003EJ0F87803C1E00F078I03C,I03FC7F7F3FDFCFC3F3F87F003CJ0F07803C1E00F078I01E,I01FC7EFE3F9FCFC3F3F87F0078I01E0780781E01E078I01E,I01FCFCFE3F9FCJF3F87F0078I01E0780781E01E078I01E,I01FCFCFE3F9FDJF3F87F0078I01E03C0780F01E03CJ0E,I01FCFCFC3F9FDJF3F0FF0078I01E03C0780F01E03CJ0F,I01FDFCFC3F9FDJF3F0FF0078I01E03C0780F01E03CJ0F,J0IF9FC3F3F9FC007F0FF0078I01E03C0780F01E03CJ0F,J0IF1FC3F3F9FC007F0FE0078I01E03C0780F01E03CJ0F,J0IF1FC3F3F9FC003F0FE0078I01E0380781E01E078I01E,J0FFE1FE7F3F9FF063F8FC0078I01E0780781E01E078I01E,J0FFC0JF3F8IFC3IFC003CJ0F07803C1E00F078I01E,J07FC0JF3F8IFC3IF8003CJ0F07803C1E00F078I03C,J07FC0JF3F07FFC1IFI01EJ078F801E3E0078F8I03C,01007F803E3F3F007E007FCI01EJ078F001E3C0078FJ07C,00CgI01FJ07DE001F78007DEJ0F8,007gJ0F8I03FEI0FF8003FEI01F,0078gI07CI01FCI07FI01FCI03F,003CK03SF8I03FI01FCI07FI01FCI07E,001EJ0NFCP01F8007FE001FF8007FE001FC,I0F01LFEU0gHF8,I079LFCV07JFDKF7JFDKF,I07KFCX01JF07IFC1IFE07IF8,I07JFCg07FFC01IF007FFC01IF,I03IF8,I03FFC,I01F8,I01E,,::gT03CL0F,gT01EL078,gT03EL078,gT07FL03C,gT07F038383FE38,gT0F783838FFE38,gT0F783839IF38,gS01E3C3839E0FB8,gS01E1E3839C07B8,gS03FFE3839C07B8,gS07IF3839C07B8,gS07IFBC79E0FB8,gS07807BFF9IF38,gR01F007DFF07FE38,gX07C03F8,,:::^FS^FT250,60^A0N,30,30^FD80A 955 711 A^FS^FT272,90^A0N,30,30^FDAUDI CKD^FS^FT250,120^A0N,30,30^FDW502006^FS^FT370,120^A0,30,30^FDYDD^FS^FT80,235^BCN,110,N^FH\^FN1^FS^FT35,260^A0,25,25^FDMADE IN MEXICO^FS^FT230,260^A0,25,25^FH\^FN2^FS^FT355,260^A0,25,25^FD011.24^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI88</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI88.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI88.ZPL^CI00^CE00^CI00^FT130,54^A0N,40,30^FDA167  906  3300^FS^FT130,80^A0N,22,22^FDHW17/29 SW22/22.00^FS^FT130,120^A0N,35,25^FDValeo W000084714J03^FS^FT130,165^A0N,40,30^FDWischermotor^FS^FT130,187^A0N,24,24^FH\^FDMade in Mexico^FS^FT50,232^A0N,32,17^FD24.04.04^FS^FT142,232^A0N,32,17^FD/Z54/ 1116  A^FS^FT252,232^A0N,32,17^FH\^FN2^FS^FT35,195^BXN,5,200,0,0,1,^FN1^FS^FT30,105^XGE:MERCEDES.GRF,1,1^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>Template30</Name>
+            <Mode>Inline</Mode>
+            <StoredName />
+            <Zpl>^XA
+^PW320
+^LL280
+^CI28
+^FO20,20^BXN,11,200^FDVAL1J2535600000^FS
+^FO214,26^A0R,24,24^FD710-05724W02^FS
+^FO30,232^A0N,22,22^FDVAL1J2535600000^FS
+^XZ</Zpl>
+            <Fields />
+          </LabelTemplate>
+        </Templates>
+        <ActiveTemplate>ETI18</ActiveTemplate>
+        <LastTemplateDir />
+      </BarcodeConfig>
+      <CsvConfig>
+        <CsvDirectory>D:\Data\电磁阀\PlcZebraTool\bin\Debug\Data</CsvDirectory>
+        <FileNamePattern>ProductData_{yyyy}{MM}{dd}.xlsx</FileNamePattern>
+        <Append>true</Append>
+        <IncludeHeader>true</IncludeHeader>
+        <Enabled>true</Enabled>
+        <Handshake>
+          <Heartbeat>
+            <Name>i_heart</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>0</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </Heartbeat>
+          <StartSignal>
+            <Name>homestart_signal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>2</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartSignal>
+          <StartResult>
+            <Name>homestart_result</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>4</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartResult>
+          <CollectSignal>
+            <Name>Readsignal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>6</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectSignal>
+          <CollectDone>
+            <Name>Readfinish_Done</Name>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>8</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectDone>
+          <ErrorFlag>
+            <Name>ReadError_add</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>10</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </ErrorFlag>
+          <HeartbeatIntervalMs>1000</HeartbeatIntervalMs>
+          <ErrorValueOnFail>true</ErrorValueOnFail>
+          <ErrorValueOnOk>false</ErrorValueOnOk>
+          <ExtraPoints />
+        </Handshake>
+        <Fields>
+          <DataField>
+            <Name>Product name</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>12</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>SN</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>268</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>Current</Name>
+            <Unit>mA</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>524</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1000</Factor>
+          </DataField>
+          <DataField>
+            <Name>Voltage</Name>
+            <Unit>V</Unit>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>528</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>Flow</Name>
+            <Unit>kg/h</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>532</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>Internal Leak</Name>
+            <Unit>ml/h</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>536</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>Internal Leak P</Name>
+            <Unit>bar</Unit>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>540</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>External Leak</Name>
+            <Unit>ml/h</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>544</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>External Leak P</Name>
+            <Unit>bar</Unit>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>548</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>Result</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>31</DbNumber>
+            <ByteOffset>552</ByteOffset>
+            <DataType>Int</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+        </Fields>
+      </CsvConfig>
+    </StationConfig>
+    <StationConfig>
+      <No>2</No>
+      <Name>Manifold</Name>
+      <Collect>true</Collect>
+      <Barcode>true</Barcode>
+      <BarcodeConfig>
+        <Enabled>true</Enabled>
+        <Handshake>
+          <Heartbeat>
+            <Name>i_heart</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>0</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </Heartbeat>
+          <StartSignal>
+            <Name>homestart_singal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>2</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartSignal>
+          <StartResult>
+            <Name>homestart_result</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>4</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartResult>
+          <CollectSignal>
+            <Name>Readsignal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>6</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectSignal>
+          <CollectDone>
+            <Name>Readfinish_Done</Name>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>8</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectDone>
+          <ErrorFlag>
+            <Name>ReadError_add</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>10</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </ErrorFlag>
+          <HeartbeatIntervalMs>1000</HeartbeatIntervalMs>
+          <ErrorValueOnFail>true</ErrorValueOnFail>
+          <ErrorValueOnOk>false</ErrorValueOnOk>
+          <ExtraPoints />
+        </Handshake>
+        <Separator />
+        <Segments>
+          <DataField>
+            <Name>ProdectModel</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>12</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>SN1</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>268</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>SN2</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>524</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>SN3</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>780</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>SN4</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>23</DbNumber>
+            <ByteOffset>1036</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+        </Segments>
+        <Csv>
+          <CsvDirectory>D:\Data\电磁阀\PlcZebraTool\bin\Debug\Data</CsvDirectory>
+          <FileNamePattern>BarcodeData_{yyyy}{MM}{dd}.xlsx</FileNamePattern>
+          <Append>true</Append>
+          <IncludeHeader>true</IncludeHeader>
+        </Csv>
+        <ZplTemplate>^XA
+^CI28
+^PW812
+^LL609
+^FO40,30^A0N,40,40^FDPRODUCT LABEL^FS
+^FO40,90^A0N,24,24^FDTIME {datetime}^FS
+^FO40,140^BY3^BCN,140,Y,N,N^FD{barcode}^FS
+^FO40,310^A0N,28,28^FDSN: {barcode}^FS
+^XZ
+</ZplTemplate>
+        <Copies>1</Copies>
+        <Templates>
+          <LabelTemplate>
+            <Name>Default</Name>
+            <Mode>Inline</Mode>
+            <StoredName />
+            <Zpl>^XA
+^CI28
+^PW812
+^LL609
+^FO40,30^A0N,40,40^FDPRODUCT LABEL^FS
+^FO40,90^A0N,24,24^FDTIME {datetime}^FS
+^FO40,140^BY3^BCN,140,Y,N,N^FD{barcode}^FS
+^FO40,310^A0N,28,28^FDSN: {barcode}^FS
+^XZ
+</Zpl>
+            <Fields />
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI01</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI01.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI01.ZPL^CI00^FO160,40^A0B,15,15^FH\^FN1^FS^FO50,140^A0N,15,15^FH\^FN2^FS^FO50,40^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI02</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI02.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI02.ZPL^CI00^FO160,10^A0B,15,15^FH\^FN1^FS^FO50,110^A0N,15,15^FH\^FN2^FS^FO50,10^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI03</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI03.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI03.ZPL^CI00^CI00^FO151,32^A0B,14,14^FH\^FN1^FS^FO50,130^A0N,15,15^FH\^FN2^FS^FO50,30^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI04</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI04.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI04.ZPL^CI00^FO40,30^BXN,8,200^FH\^FDOTC25681AA^FS^XZ</Zpl>
+            <Fields />
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI05</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI05.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI05.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85619340^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI06</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI06.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI06.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85107640^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI07</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI07.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI07.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85107637^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI08</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI08.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI08.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85107638^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI09</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI09.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI09.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD87868532^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI10</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI10.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI10.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD87868531^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI11</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI11.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI11.ZPL^CI00^FO160,10^A0B,15,15^FH\^FN1^FS^FO50,110^A0N,15,15^FH\^FN2^FS^FO50,10^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI12</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI12.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI12.ZPL^CI00^FO148,20^A0B,15,15^FH\^FN1^FS^FO40,120^A0N,15,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI13</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI13.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI13.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI14</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI14.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI14.ZPL^CI00^FO160,40^A0B,15,15^FH\^FN1^FS^FO50,140^A0N,15,15^FH\^FN2^FS^FO50,40^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI15</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI15.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI15.ZPL^CI00^FO40,50^GFA,1300,1300,13,,:::7gIFE,6gI06,::61gGF86,::::::::::::::::61KFE001F807FE01JF86,:61KF8I0F807FE01JF86,61KFJ07807F801JF86,::61JFE07E07801F801JF86,61JFE07F01801F801JF86,61JFE0FF01801F801JF86,:61JFE0FF01801F001JF86,:61JFE0JF800F001JF86,::61JFE0JF810F081JF86,61JFE0F007810F081JF86,:61JFE0F007810E081JF86,61JFE0F0078106081JF86,61JFE0F0078106181JF86,:61JFE0FF078106181JF86,:61JFE0FF078180181JF86,::61JFE0FF078180781JF86,::61JFE07F078180781JF86,61JFE07E0781E0781JF86,61JFEJ0781E0781JF86,:61JFEJ0781E0F81JF86,61KFJ0781E0F81JF86,61KF8010781E0F81JF86,:61gGF86,:61JFEQ01JF86,:::::::::61gGF86,::::::::::::::::6gI06,::7gIFE,,:::^FS^FO155,80^A0,35,35^FD85007311^FS^FO350,50^BXN,6,200^FH\^FN1^FS^FO280,30^A0,27,27^FH\^FN2^FS^FO140,30^A0,27,27^FH\^FN3^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI16</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI16.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI16.ZPL^CI00^CI00^FO160,15^A0B,15,15^FH\^FN1^FS^FO45,110^A0N,15,15^FH\^FN2^FS^FO50,10^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI17</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI17.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI17.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,4,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI18</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI18.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI18.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,20,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text>1111111</Text>
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI19</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI19.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI19.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,4,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI20</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI20.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI20.ZPL^CI00^DFE:ETI19.ZPL^CI00^FO155,30^A0B,15,15^FH\^FN1^FS^FO60,15^A0N,15,15^FH\^FDREV.01^FS^FO55,125^A0N,15,15^FH\^FN3^FS^FO60,35^BXN,4,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>3</Number>
+                <Source>Fixed</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI21</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI21.ZPL</StoredName>
+            <Zpl>^XA
+^DFE:ETI21.ZPL
+^CI00
+^FO100,5
+^A0B,13,15
+^FH\
+^FN1
+^FS
+^FO5,95
+^A0N,13,15
+^FH\
+^FN2
+^FS
+^FO10,10
+^BXN,6,200
+^FH\
+^FN2
+^FS
+^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Segment</Source>
+                <SegmentName>SN1</SegmentName>
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>Segment</Source>
+                <SegmentName>SN2</SegmentName>
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI22</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI22.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI22.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI23</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI23.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI23.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI24</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI24.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI24.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI25</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI25.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI25.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI26</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI26.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI26.ZPL^CI00^FO158,20^A0B,13,15^FH\^FN1^FS^FO40,120^A0N,13,15^FH\^FN2^FS^FO45,20^BXN,6,200^FH\^FN2^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI55</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI55.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI55.ZPL^CI00^FO10,40^GFA,1809,1809,27,,:::::gO03FFC00IF007FFC01IF,I03F807FJ07ES01IFE07IF81IFE07IF8,I03FC07FJ0FES03JFCKF7JFDKF,I03FC0FFJ0FES0gHF8,I03FC0FEJ0FER01FC007FE001FF8007FE001FC,I03FC0FCJ0FER03FI01FCI07FI01FCI07E,I03FC1FCJ0FER07CI01FCI07FI01FCI03F,I03FC1FCJ0FE01EI07CJ0F8I03FEI0FF8003FEI01F,I03FC1F8IFCFC1FFC03FF8I0FJ07DE001F78007FEJ0F8,I03FC3F8IFCFC3FFE0IFC001EJ078F001E7C0079FJ07C,I03FC3FBIFCFC7IF0IFE001EJ078F801E3E0078FJ03C,I03FC3F3IFCFCFE3F1FCFF003EJ0F87803C1E00F078I03C,I03FC7F7F3FDFCFC3F3F87F003CJ0F07803C1E00F078I01E,I01FC7EFE3F9FCFC3F3F87F0078I01E0780781E01E078I01E,I01FCFCFE3F9FCJF3F87F0078I01E0780781E01E078I01E,I01FCFCFE3F9FDJF3F87F0078I01E03C0780F01E03CJ0E,I01FCFCFC3F9FDJF3F0FF0078I01E03C0780F01E03CJ0F,I01FDFCFC3F9FDJF3F0FF0078I01E03C0780F01E03CJ0F,J0IF9FC3F3F9FC007F0FF0078I01E03C0780F01E03CJ0F,J0IF1FC3F3F9FC007F0FE0078I01E03C0780F01E03CJ0F,J0IF1FC3F3F9FC003F0FE0078I01E0380781E01E078I01E,J0FFE1FE7F3F9FF063F8FC0078I01E0780781E01E078I01E,J0FFC0JF3F8IFC3IFC003CJ0F07803C1E00F078I01E,J07FC0JF3F8IFC3IF8003CJ0F07803C1E00F078I03C,J07FC0JF3F07FFC1IFI01EJ078F801E3E0078F8I03C,01007F803E3F3F007E007FCI01EJ078F001E3C0078FJ07C,00CgI01FJ07DE001F78007DEJ0F8,007gJ0F8I03FEI0FF8003FEI01F,0078gI07CI01FCI07FI01FCI03F,003CK03SF8I03FI01FCI07FI01FCI07E,001EJ0NFCP01F8007FE001FF8007FE001FC,I0F01LFEU0gHF8,I079LFCV07JFDKF7JFDKF,I07KFCX01JF07IFC1IFE07IF8,I07JFCg07FFC01IF007FFC01IF,I03IF8,I03FFC,I01F8,I01E,,::gT03CL0F,gT01EL078,gT03EL078,gT07FL03C,gT07F038383FE38,gT0F783838FFE38,gT0F783839IF38,gS01E3C3839E0FB8,gS01E1E3839C07B8,gS03FFE3839C07B8,gS07IF3839C07B8,gS07IFBC79E0FB8,gS07807BFF9IF38,gR01F007DFF07FE38,gX07C03F8,,:::^FS^FT250,60^A0N,30,30^FD80A 955 711 A^FS^FT272,90^A0N,30,30^FDAUDI CKD^FS^FT250,120^A0N,30,30^FDW502006^FS^FT370,120^A0,30,30^FDYDD^FS^FT80,235^BCN,110,N^FH\^FN1^FS^FT35,260^A0,25,25^FDMADE IN MEXICO^FS^FT230,260^A0,25,25^FH\^FN2^FS^FT355,260^A0,25,25^FD011.24^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>ETI88</Name>
+            <Mode>Stored</Mode>
+            <StoredName>E:ETI88.ZPL</StoredName>
+            <Zpl>^XA^DFE:ETI88.ZPL^CI00^CE00^CI00^FT130,54^A0N,40,30^FDA167  906  3300^FS^FT130,80^A0N,22,22^FDHW17/29 SW22/22.00^FS^FT130,120^A0N,35,25^FDValeo W000084714J03^FS^FT130,165^A0N,40,30^FDWischermotor^FS^FT130,187^A0N,24,24^FH\^FDMade in Mexico^FS^FT50,232^A0N,32,17^FD24.04.04^FS^FT142,232^A0N,32,17^FD/Z54/ 1116  A^FS^FT252,232^A0N,32,17^FH\^FN2^FS^FT35,195^BXN,5,200,0,0,1,^FN1^FS^FT30,105^XGE:MERCEDES.GRF,1,1^FS^XZ</Zpl>
+            <Fields>
+              <LabelField>
+                <Number>1</Number>
+                <Source>Barcode</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+              <LabelField>
+                <Number>2</Number>
+                <Source>DateTime</Source>
+                <SegmentName />
+                <Text />
+              </LabelField>
+            </Fields>
+          </LabelTemplate>
+          <LabelTemplate>
+            <Name>Template30</Name>
+            <Mode>Inline</Mode>
+            <StoredName />
+            <Zpl>^XA
+^PW320
+^LL280
+^CI28
+^FO20,20^BXN,11,200^FDVAL1J2535600000^FS
+^FO214,26^A0R,24,24^FD710-05724W02^FS
+^FO30,232^A0N,22,22^FDVAL1J2535600000^FS
+^XZ</Zpl>
+            <Fields />
+          </LabelTemplate>
+        </Templates>
+        <ActiveTemplate>ETI21</ActiveTemplate>
+        <LastTemplateDir />
+      </BarcodeConfig>
+      <CsvConfig>
+        <CsvDirectory>D:\DATA</CsvDirectory>
+        <FileNamePattern>ProductData_{yyyy}{MM}{dd}.xlsx</FileNamePattern>
+        <Append>true</Append>
+        <IncludeHeader>true</IncludeHeader>
+        <Enabled>true</Enabled>
+        <Handshake>
+          <Heartbeat>
+            <Name>i_heart</Name>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>0</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </Heartbeat>
+          <StartSignal>
+            <Name>homestart_signal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>2</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartSignal>
+          <StartResult>
+            <Name>homestart_result</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>4</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </StartResult>
+          <CollectSignal>
+            <Name>Readsignal</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>6</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectSignal>
+          <CollectDone>
+            <Name>Readfinish_Done</Name>
+            <Enabled>false</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>8</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </CollectDone>
+          <ErrorFlag>
+            <Name>ReadError_add</Name>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>10</ByteOffset>
+            <BitOffset>0</BitOffset>
+          </ErrorFlag>
+          <HeartbeatIntervalMs>1000</HeartbeatIntervalMs>
+          <ErrorValueOnFail>true</ErrorValueOnFail>
+          <ErrorValueOnOk>false</ErrorValueOnOk>
+          <ExtraPoints />
+        </Handshake>
+        <Fields>
+          <DataField>
+            <Name>2Bar Leak</Name>
+            <Unit>ml/h</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>10</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>2Barl Leak P</Name>
+            <Unit>bar</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>14</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>4Bar Leak</Name>
+            <Unit>ml/h</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>18</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>4Bar Leak P</Name>
+            <Unit>bar</Unit>
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>22</ByteOffset>
+            <DataType>Real</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>OK/NG Result</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>26</ByteOffset>
+            <DataType>Int</DataType>
+            <Length>0</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+          <DataField>
+            <Name>SN</Name>
+            <Unit />
+            <Enabled>true</Enabled>
+            <Area>DB</Area>
+            <DbNumber>24</DbNumber>
+            <ByteOffset>28</ByteOffset>
+            <DataType>String</DataType>
+            <Length>254</Length>
+            <BitOffset>0</BitOffset>
+            <Factor>1</Factor>
+          </DataField>
+        </Fields>
+      </CsvConfig>
+    </StationConfig>
+  </Stations>
+  <Language>zh</Language>
+</AppConfig>
